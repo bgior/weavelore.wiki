@@ -1,5 +1,3 @@
-# Custom content
-
 WeaveLore can load any content, not just the default SRD, but only if it's presented in a format it understands. This page defines this format, which we will call **WLC** (from *WeaveLore Content*).
 
 WLC is simply a JSON file with a particular structure. Here is a simple example of a WLC database with a single spell:
