@@ -181,5 +181,6 @@ If you're looking to convert an existing JSON spell list into WLC, the following
 
 ## Other notes
 * You may be able to load content that doesn't follow the restrictions above, but it may cease to work at any time. More stringent automatic validations will be performed in future versions.
+* The application internally adds some additional attributes to each spell: `downcasedName`, `codename` and `source`. Since these are auto-generated when imported, they should not be present in WLC files.
 * Due to browser security features (namely CORS), importing from external URLs only works on servers that set the `Access-Control-Allow-Origin` HTTP header.
 * If you have any question about this format or would like to propose a change, please contact me.
