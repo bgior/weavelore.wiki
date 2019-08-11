@@ -5,7 +5,7 @@ WLC is simply a JSON file with a particular structure. Here is a simple example 
 ```json
 {
   "format": "WLC",
-  "formatVersion": "0.2.0",
+  "formatVersion": "0.3.0",
   "sources": [
     {
       "name": "John Doe's Homebrew",
@@ -66,13 +66,16 @@ When WeaveLore imports a file, it imports all the sources within the file into t
 *[String]* The name of the source. It must be short (no more than 32 characters).
 
 ### description
-*[String]* A more brief description about the contents of this source. You should include some information that allows users to know who published this file, in case they want to look for updates.
+*[String]* A brief description about the contents of this source. You should include some information that allows users to know who published this file, in case they want to look for updates.
 
 ### version
 *[Number]* A version number you yourself assign to your source. The number must be an integer and increment by one every time you publish an updated version of your content.
 
 ### spells
 *[Array]* The list of spells that this source includes.
+
+### rules
+*[Array]* The list of rules that this source includes. Not implemented yet, must be an empty array until then.
 
 ## Spell level
 
