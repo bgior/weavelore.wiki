@@ -157,15 +157,23 @@ If the casting time is none of the above you may still use it, but the applicati
 *[String]* The description of the spell. HTML is allowed.
 
 ### aoe
-*[Hash], optional.* The area of effect that will be displayed. The hash must contain a `type` *[String]*, which must be `sphere`, `cube` or `cone`, and a size *[Number]*, which has a different key depending on the type and must be a multiple of 5. Here's one example for each type:
+*[Hash], optional.* The area of effect that will be displayed. The hash must contain a **type** *[String]*, which must be `sphere`, `cube` or `cone`, and a size *[Number]*, which has a different key depending on the type and must be a multiple of 5. Here's one example for each type:
 ```js
 { type: "sphere", radius: 20 } // A 20-feet-radius sphere
 { type: "cube", edge: 10 } // 10-feet cube
 { type: "cone", length: 15 } // A 15-feet cone
 ```
+Additionally, in some very rare cases, you might want to override default behaviors to make the AOE diagram more helpful. Two optional attributes are available for this:
+- **range** *[Number], optional*: Must be a number of feet. Overrides the range shown in the `range` field. For example, a spell might have range `Self` but its AOE effect may take place at a distance.
+- **center** *[String], optional, only for spheres*: Must be either `cell` or `intersection`. By default spheres are centered on a cell if they are range 0, or on an intersection otherwise. This field allows you to override that if desired. For example, if the sphere is centered on a creature that was hit by the attack, and not an arbitrary point, you may want to use `cell` as center.
+
+You must not use the two aforementioned fields unless you explicitly want to override the default behavior.
 
 ### atHigherLevels
 *[String]* The effects of the spell when it is cast using a higher level slot. HTML is allowed. If the spell does not scale, the field must be absent or `null`. This field must **not** be used for spells that scale only on *class* level (like *Firebolt*), but instead for spells that scale on *slot* level (like *Burning Hands*).
+
+### source
+*[String], optional* This field is what's shown to the user as the source of the spell. If you don't explicitly define this field, it will display the name of the source that contains it as default. But you might want to give more details about the origin of this spell, like for example which page of a book it's from. 
 
 ## HTML usage
 There are only 3 fields that accept HTML: `description`, `materials`, and `atHigherLevels`. Consider the following restrictions:
@@ -181,6 +189,6 @@ If you're looking to convert an existing JSON spell list into WLC, the following
 
 ## Other notes
 * You may be able to load content that doesn't follow the restrictions above, but it may cease to work at any time. More stringent automatic validations will be performed in future versions.
-* The application internally adds some additional attributes to each spell: `downcasedName`, `codename` and `source`. Since these are auto-generated when imported, they should not be present in WLC files.
+* You might notice that the application internally adds some additional attributes to each spell: `downcasedName` and `codename`. Since these are auto-generated when imported, they must not be present in WLC files.
 * Due to browser security features (namely CORS), importing from external URLs only works on servers that set the `Access-Control-Allow-Origin` HTTP header.
 * If you have any question about this format or would like to propose a change, please contact me.
