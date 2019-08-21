@@ -1,5 +1,5 @@
 ### What content does the application have?
-By default it comes with all the spells from the D&D 5e [SRD (System Reference Document) 5.1](https://github.com/bgior/weavelore/wiki/WLC-Format). But it also supports custom content.
+By default it comes with all the spells from the D&D 5e [SRD (System Reference Document) 5.1](https://dnd.wizards.com/articles/features/systems-reference-document-srd). But it also supports custom content.
 
 ### There's a missing spell, why?
 It most likely isn't in the SRD. With the exception of the SRD content, most of the official content published by Wizards of the Coast is copyrighted and we cannot distribute it legally. Even if it's on the PHB.
