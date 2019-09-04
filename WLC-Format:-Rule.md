@@ -1,4 +1,7 @@
 This page defines the fields available for **rule** objects in the [WLC format](https://github.com/bgior/weavelore/wiki/WLC-Format).
+
+## Example
+
 ```json
 {
   "name": "Tired",
@@ -9,6 +12,8 @@ This page defines the fields available for **rule** objects in the [WLC format](
 }
 ```
 
+## Fields
+
 ### name
 *[String]* A short name for the rule.
 
@@ -18,10 +23,13 @@ This page defines the fields available for **rule** objects in the [WLC format](
 ### category
 *[String]* A label that identifies this rule as part of a logic group of rules, a section in a book, etc. It has no special effect besides being shown to the user below the name.
 
+### description
+*[String]* The whole text that describes this rule. HTML is allowed.
+
 ### tags
 *[Array], optional.* A list of keywords (strings) closely related to this rule. For example, the default content contains a "Materials" rule that explains each spell component type in detail. Therefore, this rule has `["verbal", "somatic", "material"]` as tags so that users searching for those keywords can easily find it, despite not including them in the rule name.
 
 You should only use tags when users are highly likely to use these different words to look up your rule.
 
-### description
-*[String]* The whole text that describes this rule. HTML is allowed.
+### source
+*[String], optional.* This is what's shown to the user as the source of the rule. If you don't explicitly define this field, it will display the name of the source that contains it as default. But you might want to give more details about the origin of this rule, like for example which page of a book it's from.
