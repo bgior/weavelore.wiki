@@ -123,5 +123,5 @@ You must not use the two aforementioned fields unless you explicitly want to ove
 ### atHigherLevels
 *[String]* The effects of the spell when it is cast using a higher level slot. HTML is allowed. If the spell does not scale, the field must be absent or `null`. This field must **not** be used for spells that scale only on *class* level (like *Firebolt*), but instead for spells that scale on *slot* level (like *Burning Hands*).
 
-### source
+### location
 *[String], optional* This is what's shown to the user as the source of the spell. If you don't explicitly define this field, it will display the name of the source that contains it as default. But you might want to give more details about the origin of this spell, like for example which page of a book it's from.
